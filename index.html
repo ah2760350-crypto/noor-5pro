@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Noor 5pro | استوديو الذكاء الاصطناعي</title>
+<script src="https://jsdelivr.net"></script>
 <style>
 :root{--p:#6366f1;--s:#a855f7;--bg:#0f172a;--c:#1e293b;--t:#f8fafc}
 *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
@@ -52,12 +53,29 @@ label{display:block;margin-bottom:.5rem;font-weight:600}
 <div class="prev" id="pv"><p style="color:#94a3b8">ستظهر معاينة النتيجة هنا...</p></div>
 </div></div></div>
 <script>
+const sbClient = supabase.createClient('https://supabase.co', 'sb_publishable_td34CdgTwJhWrad3d2LRqg_-NDl6_cM');
 let m='login';
-window.onload=()=>{let u=JSON.parse(localStorage.getItem('n5_u'));if(u)sa(u)};
+window.onload=async()=>{const{data}=await sbClient.auth.getSession();if(data.session)sa(data.session.user)};
 function sm(x){m=x;document.getElementById('err').innerText='';document.getElementById('tl').classList.toggle('active',x=='login');document.getElementById('tr').classList.toggle('active',x=='reg');document.getElementById('ng').style.display=x=='reg'?'block':'none';document.getElementById('sb').innerText=x=='login'?'دخول للاستوديو':'إنشاء حساب والدخول'}
-function ha(){let n=document.getElementById('an').value.trim(),e=document.getElementById('ae').value.trim().toLowerCase(),p=document.getElementById('ap').value,er=document.getElementById('err');if(!e||!p||(m=='reg'&&!n)){er.innerText='أكمل البيانات المطلوبة.';return}if(p.length<6){er.innerText='الباسورد 6 أحرف على الأقل.';return}let us=JSON.parse(localStorage.getItem('n5_all')||'[]');if(m=='reg'){if(us.find(u=>u.e==e)){er.innerText='البريد مسجل مسبقاً.';return}let nu={n,e,p};us.push(nu);localStorage.setItem('n5_all',JSON.stringify(us));localStorage.setItem('n5_u',JSON.stringify(nu));sa(nu)}else{let u=us.find(u=>u.e==e&&u.p==p);if(!u){er.innerText='بيانات الدخول غير صحيحة.';return}localStorage.setItem('n5_u',JSON.stringify(u));sa(u)}}
-function sa(u){document.getElementById('auth').style.display='none';document.getElementById('app').style.display='block';document.getElementById('wu').innerText='مرحباً، '+u.n+' 👋'}
-function lo(){localStorage.removeItem('n5_u');document.getElementById('app').style.display='none';document.getElementById('auth').style.display='flex'}
+async function ha(){
+  let n=document.getElementById('an').value.trim(),e=document.getElementById('ae').value.trim(),p=document.getElementById('ap').value,er=document.getElementById('err'),btn=document.getElementById('sb');
+  if(!e||!p||(m=='reg'&&!n)){er.innerText='أكمل البيانات المطلوبة.';return}
+  if(p.length<6){er.innerText='الباسورد 6 أحرف على الأقل.';return}
+  btn.disabled=true;er.style.color='#a855f7';er.innerText='جاري الاتصال...';
+  if(m=='reg'){
+    const{data,error}=await sbClient.auth.signUp({email:e,password:p,options:{data:{full_name:n}}});
+    btn.disabled=false;
+    if(error){er.style.color='#f87171';er.innerText=error.message;return}
+    if(data.session){sa(data.user)}else{er.style.color='#4ade80';er.innerText='تم إنشاء الحساب! افحص بريدك أو سجل الدخول.'}
+  }else{
+    const{data,error}=await sbClient.auth.signInWithPassword({email:e,password:p});
+    btn.disabled=false;
+    if(error){er.style.color='#f87171';er.innerText='بيانات الدخول غير صحيحة أو الحساب غير مفعل.';return}
+    sa(data.user);
+  }
+}
+function sa(u){document.getElementById('auth').style.display='none';document.getElementById('app').style.display='block';document.getElementById('wu').innerText='مرحباً، '+(u.user_metadata?.full_name||u.email)+' 👋'}
+async function lo(){await sbClient.auth.signOut();document.getElementById('app').style.display='none';document.getElementById('auth').style.display='flex'}
 function st(b,t){document.querySelectorAll('.tbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('mt').innerText='إعدادات: '+t}
 function sg(){let p=document.getElementById('pr').value.trim(),v=document.getElementById('pv');if(!p){alert('اكتب وصف المشهد أولاً');return}v.innerHTML='<p style="color:#a855f7;font-weight:bold">⏳ جاري المعالجة...</p>';setTimeout(()=>{v.innerHTML='<h3 style="color:#4ade80;margin:0">✅ تم تجهيز المعاينة!</h3><p style="color:#cbd5e1">'+p+'</p>'},1200)}
 </script>
