@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noor 5pro | استوديو الذكاء الاصطناعي الشامل</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+        }
+        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        header h1 { margin: 0; font-size: 2.2rem; }
+        header p { opacity: 0.9; margin-top: 0.5rem; }
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        .tab-btn {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid #334155;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        .workspace {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+        .form-group { margin-bottom: 1.2rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+        textarea, select, input[type="file"] {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: var(--text);
+            font-size: 1rem;
+        }
+        .btn-generate {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .btn-generate:hover { opacity: 0.95; }
+        .preview-box {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #0f172a;
+            border-radius: 8px;
+            border: 1px dashed #475569;
+            text-align: center;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>✨ Noor 5pro Studio</h1>
+    <p>منصتك المتكاملة لصناعة الفيديوهات، الأفلام، ومزامنة الشفاه باللهجة المصرية</p>
+</header>
+
+<div class="container">
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(this, 'فيديو قصير / Reels')">🎬 فيديو قصير</button>
+        <button class="tab-btn" onclick="switchTab(this, 'فيلم طويل / مشهد سينمائي')">🎥 فيلم طويل</button>
+        <button class="tab-btn" onclick="switchTab(this, 'مزامنة الشفاه والصوت')">🗣️ مزامنة الشفاه (Lip-Sync)</button>
+        <button class="tab-btn" onclick="switchTab(this, 'محتوى وتطبيق تعليمي')">🎓 محتوى تعليمي</button>
+    </div>
+
+    <div class="workspace">
+        <h2 id="mode-title">إعدادات: فيديو قصير / Reels</h2>
+        
+        <div class="form-group">
+            <label>وصف المشهد أو السيناريو (Prompt):</label>
+            <textarea rows="4" id="prompt" placeholder="اكتب تفاصيل المشهد أو النص اللي عايز الشخصية تقوله..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>اختيار اللهجة / الصوت:</label>
+            <select id="voice">
+                <option value="eg-male">صوت مصري - شاب (طبيعي)</option>
+                <option value="eg-female">صوت مصري - فتاة (تفاعلي)</option>
+                <option value="eg-narrator">راوي وثائقي / تعليمي مصري</option>
+                <option value="ar-fusha">عربية فصحى</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>رفع صورة الشخصية أو ملف صوتي (اختياري للمزامنة):</label>
+            <input type="file" accept="image/*,audio/*">
+        </div>
+
+        <button class="btn-generate" onclick="simulateGeneration()">🚀 ابدأ التوليد الآن</button>
+
+        <div class="preview-box" id="preview">
+            <p style="color: #94a3b8;">ستظهر معاينة الفيديو والنتيجة النهائية هنا...</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchTab(btn, modeName) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('mode-title').innerText = 'إعدادات: ' + modeName;
+    }
+
+    function simulateGeneration() {
+        const prompt = document.getElementById('prompt').value.trim();
+        const preview = document.getElementById('preview');
+        if (!prompt) {
+            alert('من فضلك اكتب وصف المشهد أو النص أولاً.');
+            return;
+        }
+        preview.innerHTML = '<p style="color: #a855f7; font-weight: bold;">⏳ جاري معالجة المشهد وتركيب الصوت ومزامنة الشفاه...</p>';
+        setTimeout(() => {
+            preview.innerHTML = `
+                <h3 style="color: #4ade80; margin: 0 0 0.5rem 0;">✅ تم تجهيز المعاينة المبدئية!</h3>
+                <p style="color: #cbd5e1; max-width: 600px;">النص المدخل: "${prompt}"</p>
+                <small style="color: #64748b;">(هذه واجهة HTML مبدئية — يتطلب التشغيل الفعلي ربطها بـ API نماذج الذكاء الاصطناعي)</small>
+            `;
+        }, 1500);
+    }
+</script>
+
+</body>
+</html>
