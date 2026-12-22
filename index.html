@@ -26,7 +26,9 @@ header{background:linear-gradient(135deg,var(--p),var(--s));padding:1.5rem 1rem;
 .fg{margin-bottom:1.2rem}
 label{display:block;margin-bottom:.5rem;font-weight:600}
 .gen{background:linear-gradient(135deg,var(--p),var(--s));color:#fff;border:none;padding:1rem;font-size:1.1rem;font-weight:bold;border-radius:8px;cursor:pointer;width:100%}
-.prev{margin-top:2rem;padding:1.5rem;background:var(--bg);border-radius:8px;border:1px dashed #475569;text-align:center;min-height:160px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.prev{margin-top:2rem;padding:1.5rem;background:var(--bg);border-radius:8px;border:1px dashed #475569;text-align:center;min-height:200px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.res-img{max-width:100%;border-radius:12px;margin-top:1rem;box-shadow:0 10px 25px rgba(0,0,0,.5)}
+.dl-btn{display:inline-block;margin-top:1rem;background:#10b981;color:#fff;padding:.7rem 1.5rem;border-radius:8px;text-decoration:none;font-weight:bold}
 </style>
 </head>
 <body>
@@ -41,15 +43,14 @@ label{display:block;margin-bottom:.5rem;font-weight:600}
 <p id="err" style="color:#f87171;text-align:center;margin-top:1rem"></p>
 </div></div>
 <div id="app">
-<header><div class="top"><span id="wu">مرحباً 👋</span><button class="out" onclick="lo()">خروج</button></div><h1>✨ Noor 5pro Studio</h1><p>منصتك لصناعة الفيديوهات ومزامنة الشفاه باللهجة المصرية</p></header>
+<header><div class="top"><span id="wu">مرحباً 👋</span><button class="out" onclick="lo()">خروج</button></div><h1>✨ Noor 5pro Studio</h1><p>منصتك المجانية لصناعة المشاهد السينمائية والصوت بالذكاء الاصطناعي</p></header>
 <div class="box">
-<div class="tabs"><button class="tbtn active" onclick="st(this,'فيديو قصير')">🎬 فيديو قصير</button><button class="tbtn" onclick="st(this,'فيلم طويل')">🎥 فيلم طويل</button><button class="tbtn" onclick="st(this,'مزامنة الشفاه')">🗣️ مزامنة الشفاه</button><button class="tbtn" onclick="st(this,'محتوى تعليمي')">🎓 محتوى تعليمي</button></div>
-<div class="work"><h2 id="mt">إعدادات: فيديو قصير</h2>
-<div class="fg"><label>وصف المشهد (Prompt):</label><textarea rows="4" id="pr" placeholder="اكتب النص أو تفاصيل المشهد..."></textarea></div>
-<div class="fg"><label>اللهجة / الصوت:</label><select><option>صوت مصري - شاب</option><option>صوت مصري - فتاة</option><option>راوي وثائقي مصري</option><option>عربية فصحى</option></select></div>
-<div class="fg"><label>رفع صورة أو صوت (اختياري):</label><input type="file" accept="image/*,audio/*"></div>
-<button class="gen" onclick="sg()">🚀 ابدأ التوليد الآن</button>
-<div class="prev" id="pv"><p style="color:#94a3b8">ستظهر معاينة النتيجة هنا...</p></div>
+<div class="tabs"><button class="tbtn active" onclick="st(this,'مشهد فيديو قصير')">🎬 فيديو قصير</button><button class="tbtn" onclick="st(this,'لقطة فيلم سينمائي')">🎥 فيلم طويل</button><button class="tbtn" onclick="st(this,'شخصية ومزامنة صوت')">🗣️ شخصية وصوت</button><button class="tbtn" onclick="st(this,'مشهد تعليمي')">🎓 محتوى تعليمي</button></div>
+<div class="work"><h2 id="mt">إعدادات: مشهد فيديو قصير</h2>
+<div class="fg"><label>وصف المشهد أو السيناريو (Prompt):</label><textarea rows="4" id="pr" placeholder="اكتب تفاصيل المشهد (مثلاً: تاجر موبيليا مصري داخل معرض أثاث فاخر بإضاءة سينمائية)..."></textarea></div>
+<div class="fg"><label>اختيار الصوت / الأسلوب:</label><select id="vc"><option>صوت مصري - شاب</option><option>صوت مصري - فتاة</option><option>راوي وثائقي مصري</option><option>عربية فصحى</option></select></div>
+<button class="gen" onclick="sg()">🚀 ابدأ التوليد الفوري الآن</button>
+<div class="prev" id="pv"><p style="color:#94a3b8">ستظهر النتيجة المولدة بالذكاء الاصطناعي هنا...</p></div>
 </div></div></div>
 <script>
 let sbClient, m='login';
@@ -75,18 +76,52 @@ async function ha(){
     const{data,error}=await sbClient.auth.signUp({email:e,password:p,options:{data:{full_name:n}}});
     btn.disabled=false;
     if(error){er.style.color='#f87171';er.innerText=error.message;return}
-    if(data.session){sa(data.user)}else{er.style.color='#4ade80';er.innerText='تم إنشاء الحساب! افحص بريدك أو سجل الدخول.'}
+    if(data.session){sa(data.user)}else{er.style.color='#4ade80';er.innerText='تم إنشاء الحساب! سجل الدخول الآن.'}
   }else{
     const{data,error}=await sbClient.auth.signInWithPassword({email:e,password:p});
     btn.disabled=false;
-    if(error){er.style.color='#f87171';er.innerText='بيانات الدخول غير صحيحة أو الحساب غير مفعل.';return}
+    if(error){er.style.color='#f87171';er.innerText='بيانات الدخول غير صحيحة.';return}
     sa(data.user);
   }
 }
 function sa(u){document.getElementById('auth').style.display='none';document.getElementById('app').style.display='block';document.getElementById('wu').innerText='مرحباً، '+(u.user_metadata?.full_name||u.email)+' 👋'}
 async function lo(){await sbClient.auth.signOut();document.getElementById('app').style.display='none';document.getElementById('auth').style.display='flex'}
 function st(b,t){document.querySelectorAll('.tbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('mt').innerText='إعدادات: '+t}
-function sg(){let p=document.getElementById('pr').value.trim(),v=document.getElementById('pv');if(!p){alert('اكتب وصف المشهد أولاً');return}v.innerHTML='<p style="color:#a855f7;font-weight:bold">⏳ جاري المعالجة...</p>';setTimeout(()=>{v.innerHTML='<h3 style="color:#4ade80;margin:0">✅ تم تجهيز المعاينة!</h3><p style="color:#cbd5e1">'+p+'</p>'},1200)}
+
+function speakText(txt){
+  if('speechSynthesis' in window){
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = 'ar-EG';
+    window.speechSynthesis.speak(u);
+  }
+}
+
+function sg(){
+  let p = document.getElementById('pr').value.trim();
+  let v = document.getElementById('pv');
+  if(!p){alert('اكتب وصف المشهد أولاً');return}
+  v.innerHTML = '<p style="color:#a855f7;font-weight:bold">⏳ جاري توليد المشهد بالذكاء الاصطناعي (يستغرق 5-10 ثوانٍ)...</p>';
+  const seed = Math.floor(Math.random()*999999);
+  const promptEncoded = encodeURIComponent('cinematic realistic scene, high quality, 8k, ' + p);
+  const imgUrl = 'https://' + 'image.pollinations.ai/prompt/' + promptEncoded + '?width=1024&height=576&nologo=true&seed=' + seed;
+  
+  const img = new Image();
+  img.onload = function(){
+    v.innerHTML = `
+      <h3 style="color:#4ade80;margin:0">✅ تم توليد المشهد بنجاح!</h3>
+      <img src="${imgUrl}" class="res-img" alt="AI Result">
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;margin-top:1rem">
+        <a href="${imgUrl}" target="_blank" download="noor5pro.jpg" class="dl-btn">⬇️ فتح وتحميل المشهد</a>
+        <button onclick="speakText('${p.replace(/'/g, "")}')" class="dl-btn" style="background:#6366f1;border:none;cursor:pointer">🔊 استماع للنص صوتياً</button>
+      </div>
+    `;
+  };
+  img.onerror = function(){
+    v.innerHTML = '<p style="color:#f87171">حدث ضغط على الخادم المجاني، اضغط "ابدأ التوليد" مرة أخرى.</p>';
+  };
+  img.src = imgUrl;
+}
 </script>
 </body>
 </html>
