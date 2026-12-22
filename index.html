@@ -1,170 +1,65 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Noor 5pro | استوديو الذكاء الاصطناعي الشامل</title>
-    <style>
-        :root {
-            --primary: #6366f1;
-            --secondary: #a855f7;
-            --bg: #0f172a;
-            --card: #1e293b;
-            --text: #f8fafc;
-        }
-        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            margin: 0;
-            padding: 0;
-        }
-        header {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            padding: 2rem 1rem;
-            text-align: center;
-        }
-        header h1 { margin: 0; font-size: 2.2rem; }
-        header p { opacity: 0.9; margin-top: 0.5rem; }
-        .container {
-            max-width: 1100px;
-            margin: 2rem auto;
-            padding: 0 1rem;
-        }
-        .tabs {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-bottom: 1.5rem;
-        }
-        .tab-btn {
-            background: var(--card);
-            color: var(--text);
-            border: 1px solid #334155;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: 0.2s;
-        }
-        .tab-btn.active, .tab-btn:hover {
-            background: var(--primary);
-            border-color: var(--primary);
-        }
-        .workspace {
-            background: var(--card);
-            padding: 2rem;
-            border-radius: 12px;
-            border: 1px solid #334155;
-        }
-        .form-group { margin-bottom: 1.2rem; }
-        label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
-        textarea, select, input[type="file"] {
-            width: 100%;
-            padding: 0.8rem;
-            border-radius: 8px;
-            border: 1px solid #475569;
-            background: #0f172a;
-            color: var(--text);
-            font-size: 1rem;
-        }
-        .btn-generate {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            border: none;
-            padding: 1rem 2rem;
-            font-size: 1.1rem;
-            font-weight: bold;
-            border-radius: 8px;
-            cursor: pointer;
-            width: 100%;
-        }
-        .btn-generate:hover { opacity: 0.95; }
-        .preview-box {
-            margin-top: 2rem;
-            padding: 1.5rem;
-            background: #0f172a;
-            border-radius: 8px;
-            border: 1px dashed #475569;
-            text-align: center;
-            min-height: 180px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-    </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noor 5pro | استوديو الذكاء الاصطناعي</title>
+<style>
+:root{--p:#6366f1;--s:#a855f7;--bg:#0f172a;--c:#1e293b;--t:#f8fafc}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--t);margin:0}
+#auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem;background:radial-gradient(circle at top,#1e1b4b,var(--bg))}
+.card{background:var(--c);padding:2rem;border-radius:16px;border:1px solid #334155;width:100%;max-width:420px}
+.card h2{margin-top:0;text-align:center;color:#a855f7;font-size:1.8rem}
+.atabs{display:flex;gap:.5rem;margin-bottom:1.5rem;background:var(--bg);padding:.3rem;border-radius:10px}
+.atab{flex:1;padding:.6rem;border:none;background:transparent;color:#94a3b8;font-weight:bold;border-radius:8px;cursor:pointer}
+.atab.active{background:var(--p);color:#fff}
+input,textarea,select{width:100%;padding:.8rem;border-radius:8px;border:1px solid #475569;background:var(--bg);color:var(--t);font-size:1rem}
+#app{display:none}
+header{background:linear-gradient(135deg,var(--p),var(--s));padding:1.5rem 1rem;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto 1rem}
+.out{background:rgba(15,23,42,.4);color:#fff;border:1px solid rgba(255,255,255,.3);padding:.4rem .9rem;border-radius:6px;cursor:pointer}
+.box{max-width:1100px;margin:2rem auto;padding:0 1rem}
+.tabs{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.tbtn{background:var(--c);color:var(--t);border:1px solid #334155;padding:.75rem 1.5rem;border-radius:8px;cursor:pointer;font-weight:bold}
+.tbtn.active{background:var(--p);border-color:var(--p)}
+.work{background:var(--c);padding:2rem;border-radius:12px;border:1px solid #334155}
+.fg{margin-bottom:1.2rem}
+label{display:block;margin-bottom:.5rem;font-weight:600}
+.gen{background:linear-gradient(135deg,var(--p),var(--s));color:#fff;border:none;padding:1rem;font-size:1.1rem;font-weight:bold;border-radius:8px;cursor:pointer;width:100%}
+.prev{margin-top:2rem;padding:1.5rem;background:var(--bg);border-radius:8px;border:1px dashed #475569;text-align:center;min-height:160px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+</style>
 </head>
 <body>
-
-<header>
-    <h1>✨ Noor 5pro Studio</h1>
-    <p>منصتك المتكاملة لصناعة الفيديوهات، الأفلام، ومزامنة الشفاه باللهجة المصرية</p>
-</header>
-
-<div class="container">
-    <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab(this, 'فيديو قصير / Reels')">🎬 فيديو قصير</button>
-        <button class="tab-btn" onclick="switchTab(this, 'فيلم طويل / مشهد سينمائي')">🎥 فيلم طويل</button>
-        <button class="tab-btn" onclick="switchTab(this, 'مزامنة الشفاه والصوت')">🗣️ مزامنة الشفاه (Lip-Sync)</button>
-        <button class="tab-btn" onclick="switchTab(this, 'محتوى وتطبيق تعليمي')">🎓 محتوى تعليمي</button>
-    </div>
-
-    <div class="workspace">
-        <h2 id="mode-title">إعدادات: فيديو قصير / Reels</h2>
-        
-        <div class="form-group">
-            <label>وصف المشهد أو السيناريو (Prompt):</label>
-            <textarea rows="4" id="prompt" placeholder="اكتب تفاصيل المشهد أو النص اللي عايز الشخصية تقوله..."></textarea>
-        </div>
-
-        <div class="form-group">
-            <label>اختيار اللهجة / الصوت:</label>
-            <select id="voice">
-                <option value="eg-male">صوت مصري - شاب (طبيعي)</option>
-                <option value="eg-female">صوت مصري - فتاة (تفاعلي)</option>
-                <option value="eg-narrator">راوي وثائقي / تعليمي مصري</option>
-                <option value="ar-fusha">عربية فصحى</option>
-            </select>
-        </div>
-
-        <div class="form-group">
-            <label>رفع صورة الشخصية أو ملف صوتي (اختياري للمزامنة):</label>
-            <input type="file" accept="image/*,audio/*">
-        </div>
-
-        <button class="btn-generate" onclick="simulateGeneration()">🚀 ابدأ التوليد الآن</button>
-
-        <div class="preview-box" id="preview">
-            <p style="color: #94a3b8;">ستظهر معاينة الفيديو والنتيجة النهائية هنا...</p>
-        </div>
-    </div>
-</div>
-
+<div id="auth"><div class="card">
+<h2>✨ Noor 5pro Studio</h2>
+<p style="text-align:center;color:#94a3b8;margin-bottom:1.5rem">سجّل الدخول أو أنشئ حساباً للوصول للاستوديو</p>
+<div class="atabs"><button class="atab active" id="tl" onclick="sm('login')">دخول</button><button class="atab" id="tr" onclick="sm('reg')">حساب جديد</button></div>
+<div class="fg" id="ng" style="display:none"><label>الاسم:</label><input type="text" id="an" placeholder="اكتب اسمك..."></div>
+<div class="fg"><label>البريد الإلكتروني:</label><input type="email" id="ae" placeholder="example@email.com"></div>
+<div class="fg"><label>كلمة المرور (الباسورد):</label><input type="password" id="ap" placeholder="••••••••"></div>
+<button class="gen" id="sb" onclick="ha()">دخول للاستوديو</button>
+<p id="err" style="color:#f87171;text-align:center;margin-top:1rem"></p>
+</div></div>
+<div id="app">
+<header><div class="top"><span id="wu">مرحباً 👋</span><button class="out" onclick="lo()">خروج</button></div><h1>✨ Noor 5pro Studio</h1><p>منصتك لصناعة الفيديوهات ومزامنة الشفاه باللهجة المصرية</p></header>
+<div class="box">
+<div class="tabs"><button class="tbtn active" onclick="st(this,'فيديو قصير')">🎬 فيديو قصير</button><button class="tbtn" onclick="st(this,'فيلم طويل')">🎥 فيلم طويل</button><button class="tbtn" onclick="st(this,'مزامنة الشفاه')">🗣️ مزامنة الشفاه</button><button class="tbtn" onclick="st(this,'محتوى تعليمي')">🎓 محتوى تعليمي</button></div>
+<div class="work"><h2 id="mt">إعدادات: فيديو قصير</h2>
+<div class="fg"><label>وصف المشهد (Prompt):</label><textarea rows="4" id="pr" placeholder="اكتب النص أو تفاصيل المشهد..."></textarea></div>
+<div class="fg"><label>اللهجة / الصوت:</label><select><option>صوت مصري - شاب</option><option>صوت مصري - فتاة</option><option>راوي وثائقي مصري</option><option>عربية فصحى</option></select></div>
+<div class="fg"><label>رفع صورة أو صوت (اختياري):</label><input type="file" accept="image/*,audio/*"></div>
+<button class="gen" onclick="sg()">🚀 ابدأ التوليد الآن</button>
+<div class="prev" id="pv"><p style="color:#94a3b8">ستظهر معاينة النتيجة هنا...</p></div>
+</div></div></div>
 <script>
-    function switchTab(btn, modeName) {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('mode-title').innerText = 'إعدادات: ' + modeName;
-    }
-
-    function simulateGeneration() {
-        const prompt = document.getElementById('prompt').value.trim();
-        const preview = document.getElementById('preview');
-        if (!prompt) {
-            alert('من فضلك اكتب وصف المشهد أو النص أولاً.');
-            return;
-        }
-        preview.innerHTML = '<p style="color: #a855f7; font-weight: bold;">⏳ جاري معالجة المشهد وتركيب الصوت ومزامنة الشفاه...</p>';
-        setTimeout(() => {
-            preview.innerHTML = `
-                <h3 style="color: #4ade80; margin: 0 0 0.5rem 0;">✅ تم تجهيز المعاينة المبدئية!</h3>
-                <p style="color: #cbd5e1; max-width: 600px;">النص المدخل: "${prompt}"</p>
-                <small style="color: #64748b;">(هذه واجهة HTML مبدئية — يتطلب التشغيل الفعلي ربطها بـ API نماذج الذكاء الاصطناعي)</small>
-            `;
-        }, 1500);
-    }
+let m='login';
+window.onload=()=>{let u=JSON.parse(localStorage.getItem('n5_u'));if(u)sa(u)};
+function sm(x){m=x;document.getElementById('err').innerText='';document.getElementById('tl').classList.toggle('active',x=='login');document.getElementById('tr').classList.toggle('active',x=='reg');document.getElementById('ng').style.display=x=='reg'?'block':'none';document.getElementById('sb').innerText=x=='login'?'دخول للاستوديو':'إنشاء حساب والدخول'}
+function ha(){let n=document.getElementById('an').value.trim(),e=document.getElementById('ae').value.trim().toLowerCase(),p=document.getElementById('ap').value,er=document.getElementById('err');if(!e||!p||(m=='reg'&&!n)){er.innerText='أكمل البيانات المطلوبة.';return}if(p.length<6){er.innerText='الباسورد 6 أحرف على الأقل.';return}let us=JSON.parse(localStorage.getItem('n5_all')||'[]');if(m=='reg'){if(us.find(u=>u.e==e)){er.innerText='البريد مسجل مسبقاً.';return}let nu={n,e,p};us.push(nu);localStorage.setItem('n5_all',JSON.stringify(us));localStorage.setItem('n5_u',JSON.stringify(nu));sa(nu)}else{let u=us.find(u=>u.e==e&&u.p==p);if(!u){er.innerText='بيانات الدخول غير صحيحة.';return}localStorage.setItem('n5_u',JSON.stringify(u));sa(u)}}
+function sa(u){document.getElementById('auth').style.display='none';document.getElementById('app').style.display='block';document.getElementById('wu').innerText='مرحباً، '+u.n+' 👋'}
+function lo(){localStorage.removeItem('n5_u');document.getElementById('app').style.display='none';document.getElementById('auth').style.display='flex'}
+function st(b,t){document.querySelectorAll('.tbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('mt').innerText='إعدادات: '+t}
+function sg(){let p=document.getElementById('pr').value.trim(),v=document.getElementById('pv');if(!p){alert('اكتب وصف المشهد أولاً');return}v.innerHTML='<p style="color:#a855f7;font-weight:bold">⏳ جاري المعالجة...</p>';setTimeout(()=>{v.innerHTML='<h3 style="color:#4ade80;margin:0">✅ تم تجهيز المعاينة!</h3><p style="color:#cbd5e1">'+p+'</p>'},1200)}
 </script>
-
 </body>
 </html>
