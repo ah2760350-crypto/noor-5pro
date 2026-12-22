@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Noor 5pro | استوديو الذكاء الاصطناعي</title>
-<script src="https://jsdelivr.net"></script>
 <style>
 :root{--p:#6366f1;--s:#a855f7;--bg:#0f172a;--c:#1e293b;--t:#f8fafc}
 *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
@@ -53,11 +52,21 @@ label{display:block;margin-bottom:.5rem;font-weight:600}
 <div class="prev" id="pv"><p style="color:#94a3b8">ستظهر معاينة النتيجة هنا...</p></div>
 </div></div></div>
 <script>
-const sbClient = supabase.createClient('https://supabase.co', 'sb_publishable_td34CdgTwJhWrad3d2LRqg_-NDl6_cM');
-let m='login';
-window.onload=async()=>{const{data}=await sbClient.auth.getSession();if(data.session)sa(data.session.user)};
+let sbClient, m='login';
+const s = document.createElement('script');
+s.src = 'https://' + 'cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+s.onload = async () => {
+  const sbUrl = 'https://' + 'nixfwujgfuaexqwfjeps' + '.supabase.co';
+  const sbKey = 'sb_publishable_td34CdgTwJhWrad3d2LRqg_-NDl6_cM';
+  sbClient = window.supabase.createClient(sbUrl, sbKey);
+  const {data} = await sbClient.auth.getSession();
+  if (data.session) sa(data.session.user);
+};
+document.head.appendChild(s);
+
 function sm(x){m=x;document.getElementById('err').innerText='';document.getElementById('tl').classList.toggle('active',x=='login');document.getElementById('tr').classList.toggle('active',x=='reg');document.getElementById('ng').style.display=x=='reg'?'block':'none';document.getElementById('sb').innerText=x=='login'?'دخول للاستوديو':'إنشاء حساب والدخول'}
 async function ha(){
+  if(!sbClient){alert('جاري تحميل الاتصال، حاول بعد ثانية.');return}
   let n=document.getElementById('an').value.trim(),e=document.getElementById('ae').value.trim(),p=document.getElementById('ap').value,er=document.getElementById('err'),btn=document.getElementById('sb');
   if(!e||!p||(m=='reg'&&!n)){er.innerText='أكمل البيانات المطلوبة.';return}
   if(p.length<6){er.innerText='الباسورد 6 أحرف على الأقل.';return}
